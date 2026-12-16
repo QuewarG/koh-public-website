@@ -1,2 +1,5 @@
 *.blend filter=lfs diff=lfs merge=lfs -text
 *.glb filter=lfs diff=lfs merge=lfs -text
+
+# El modelo de producción se almacena directamente en Git
+public/models/simon-world.glb -filter -diff -merge -text
