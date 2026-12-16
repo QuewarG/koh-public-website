@@ -21,6 +21,9 @@ import {
   WALK_SURFACE_Y,
 } from './worldLayout';
 import { trimBridgeAccessRail } from './ventasBridgeGeometry';
+import EnergyPath from '../components/effects/EnergyPath';
+import IslandFresnel from '../components/effects/IslandFresnel';
+import WelcomePulse from '../components/effects/WelcomePulse';
 
 function seatBridgeOnConnectedSurfaces(bridge: Object3D, transformPoint: typeof transformVentasBridgePoint) {
   bridge.updateMatrixWorld(true);
@@ -442,5 +445,12 @@ export default function SimonWorldModel({ onReady }: { onReady?: () => void }) {
     onReady?.();
   });
 
-  return <primitive object={scene} dispose={null} />;
+  return (
+    <>
+      <primitive object={scene} dispose={null} />
+      <EnergyPath scene={scene} />
+      <IslandFresnel scene={scene} />
+      <WelcomePulse />
+    </>
+  );
 }
